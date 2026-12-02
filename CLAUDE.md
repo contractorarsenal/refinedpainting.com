@@ -94,7 +94,7 @@ Run only the checks relevant to a change. A full build takes longer, and lint is
 - `src/lib/analytics.ts`: GA4 IDs and conversion-event helpers
 - `src/lib/formValidation.ts`: validation for name, email, and phone
 - `src/pages/`: one page per route
-- `src/components/layout/`: Header, MobileMenu, MobileCTABar, Footer, UtilityBar, FloatingContactButton, ConversionTracking, RouteAnalytics, ScrollToTop
+- `src/components/layout/`: Header, MobileMenu, MobileCTABar, Footer, UtilityBar, FloatingContactButton, ConversionTracking, ScrollToTop
 - `src/components/sections/`: homepage sections, one file each, composed in `HomePage`
 - `src/components/quote/`: 5-step estimate wizard (`QuoteModal.tsx`, `QuoteModalContext.tsx`, `quoteState.ts`, `steps/`)
 - `src/components/promo/`: promo popup and its coordination with the quote modal
@@ -220,7 +220,7 @@ Common usage: `text-ink`, `text-ink/70` for secondary text, `bg-cream` and `bg-c
 
 ### Google Analytics 4 (gtag.js)
 - Measurement ID in source: **`G-X3HQQ4CQDB`**. Set in `index.html` (the inline gtag snippet) and in `src/lib/analytics.ts` (`GA_MEASUREMENT_ID`). Keep both in sync.
-- `RouteAnalytics` sends SPA page views for route changes (the first pageview comes from the base snippet).
+- SPA page views come from GA4 enhanced measurement ("Page changes based on browser history events"); the base snippet sends the first one. The repo sends no manual `page_view` (removed to stop duplicates).
 - Live WordPress site observed using **`G-TCE6S4DT0K`**. That is a different property. Ownership and which property is the client's real one are **[unverified]**. Do not merge, transfer, or change either property.
 
 ### Microsoft Clarity
@@ -233,7 +233,7 @@ Common usage: `text-ink`, `text-ink/70` for secondary text, `bg-cream` and `bg-c
 - `generate_lead`: fires only after a confirmed Web3Forms success. Contact form: on the `/thank-you` mount. Quote wizard: once, directly from the hook (`trackLead`), with no pending-lead entry so /thank-you cannot double-fire it. It is consumed via `sessionStorage` (`rp_pending_lead`), so a refresh or a typed URL does not fire it. Do not change this to a URL query-param trigger.
 - `quote_modal_open`: fires on every quote modal open, from `openQuoteModal` (includes `preset_service` and `page_path`).
 - `click_to_call`: delegated listener on any `tel:` link (`ConversionTracking.tsx`).
-- `page_view`: SPA navigations via `RouteAnalytics`.
+- `page_view`: initial load from the base snippet, SPA navigations from GA4 enhanced measurement (no manual event).
 
 ### Rules
 - Do not modify analytics, tracking, or form behavior without explicit approval.

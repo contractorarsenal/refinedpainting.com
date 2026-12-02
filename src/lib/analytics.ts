@@ -12,18 +12,12 @@ declare global {
 export const GA_MEASUREMENT_ID = "G-X3HQQ4CQDB";
 export const CLARITY_PROJECT_ID = "ywohcflaev";
 
-/** Sends a GA4 page_view for a client-side route change. The base gtag.js
- * snippet in index.html already fires the first page_view on initial script
- * load, so this is only for SPA navigations after that (see
- * RouteAnalytics.tsx, which skips the first pathname it sees). */
-export function trackPageview(path: string, title: string) {
-  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
-  window.gtag("event", "page_view", {
-    page_path: path,
-    page_location: window.location.href,
-    page_title: title,
-  });
-}
+/* Page views: this file intentionally sends none. The base gtag.js snippet in
+ * index.html fires the initial page_view, and GA4 enhanced measurement ("Page
+ * changes based on browser history events") fires one per SPA navigation with
+ * the correct page_location, page_title and page_referrer. A manual page_view
+ * here duplicated every navigation and reported the wrong referrer. If
+ * enhanced measurement is ever turned off in GA4, SPA page views stop. */
 
 /** Generic GA4 custom-event sender. Every conversion-tracking call below
  * goes through this so there's one place that guards against gtag not being
