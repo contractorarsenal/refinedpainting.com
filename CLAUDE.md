@@ -91,6 +91,7 @@ Run only the checks relevant to a change. A full build takes longer, and lint is
 - `src/App.tsx`: all client routes and providers (QuoteModalProvider, PromoPopupProvider, and the global layout)
 - `src/entry-server.tsx`, `src/entry-server/Document.tsx`: SSR entry. `getRoutes()` derives routes from the same data as the site.
 - `src/lib/content.ts`: **all business facts and site copy.** Do not hardcode business facts elsewhere.
+- `src/content/site-text.json`: the plain wording `content.ts` reads (headings, descriptions, FAQs, button labels). Edited through CAHQ's website editor with owner approval; keep it formatted as `JSON.stringify(value, null, 2)` plus a newline. Phone, address, rating, review quotes, warranty terms, service areas, slugs and form options stay in `content.ts`.
 - `src/lib/analytics.ts`: GA4 IDs and conversion-event helpers
 - `src/lib/formValidation.ts`: validation for name, email, and phone
 - `src/pages/`: one page per route
