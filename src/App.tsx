@@ -4,7 +4,6 @@ import { FloatingContactButton } from "./components/layout/FloatingContactButton
 import { Footer } from "./components/layout/Footer";
 import { Header } from "./components/layout/Header";
 import { MobileCTABar } from "./components/layout/MobileCTABar";
-import { RouteAnalytics } from "./components/layout/RouteAnalytics";
 import { ScrollToTop } from "./components/layout/ScrollToTop";
 import { PromoPopupProvider } from "./components/promo/PromoPopupContext";
 import { QuoteModalProvider } from "./components/quote/QuoteModalContext";
@@ -28,7 +27,6 @@ function App() {
     <QuoteModalProvider>
       <PromoPopupProvider>
         <ScrollToTop />
-        <RouteAnalytics />
         <ConversionTracking />
         <Header />
         <main className="pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-0">
