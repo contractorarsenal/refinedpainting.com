@@ -3,6 +3,7 @@
 Updated 2026-11-17. No credentials or keys in this file.
 
 ## Release status
+- **Site icons (2026-12-29, client request from Jose):** the old "P" favicon is replaced by the official Chippy bird, cropped from `src/assets/images/refined-painting-mascot.png`. Adds `favicon.ico`, PNG favicons, a 180px Apple touch icon and `site.webmanifest` with 192/512 icons. New filenames bust caches. Social preview image and JSON-LD logo are unchanged (neither used the "P"). Rollback: `git revert` of this commit.
 - **Approved site:** `5e9afcd` merged to `main` by PR #7 as `12038c6`. Deployed by Cloudflare Pages to https://refinedpainting-com.pages.dev (success).
 - **Live domain:** https://refinedpainting.co now serves this React build from Cloudflare Pages (verified over HTTP). `http`, `www` and `https://www` all 301 to `https://refinedpainting.co/`. MX and SPF records were unchanged at last check. Dashboard-side settings remain unverified.
 - **URL form:** Cloudflare Pages serves every page at its trailing-slash URL (`/about/` is 200, `/about` is 308). Canonicals, `og:url`, sitemap URLs and schema URLs use the trailing-slash form (branch `launch-cleanup/trailing-slash-redirects`).
